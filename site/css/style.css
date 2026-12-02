@@ -71,6 +71,14 @@ html {
   font-size: clamp(14px, 0.3vw + 11.7px, 26px);
 }
 
+* {
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
 html, body {
   margin: 0;
   padding: 0;
