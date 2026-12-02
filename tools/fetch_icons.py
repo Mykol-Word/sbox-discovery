@@ -14,8 +14,8 @@ USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTM
 
 # every material symbol the site uses; add a name here, then rerun this script
 ICONS = [
-    'arrow_back', 'casino', 'chevron_left', 'chevron_right', 'diamond', 'expand_more', 'explore', 'fiber_new', 'grid_view', 'group', 'home', 'info',
-    'local_fire_department', 'movie', 'new_releases', 'open_in_new', 'play_arrow', 'recommend', 'rocket_launch',
+    'arrow_back', 'casino', 'chevron_left', 'colorize', 'chevron_right', 'diamond', 'expand_more', 'explore', 'fiber_new', 'grid_view', 'group', 'home', 'info',
+    'local_fire_department', 'movie', 'new_releases', 'open_in_new', 'palette', 'play_arrow', 'recommend', 'rocket_launch',
     'schedule', 'sensors', 'sports_esports', 'thumb_up', 'travel_explore', 'tune', 'update',
 ]
 

@@ -3,7 +3,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: block;
-  src: url('../fonts/material-symbols-rounded.woff2?v=270ed9ce') format('woff2');
+  src: url('../fonts/material-symbols-rounded.woff2?v=ecae4da5') format('woff2');
 }
 
 :root {
@@ -39,6 +39,13 @@
   --surface: #17151d;
   --surface-2: #221f2b;
   --surface-hover: #2d2939;
+  --surface-2-deep: #27232f;
+  --surface-hover-deep: #312c3c;
+  --surface-2-hero: #2a2245;
+  --surface-hover-hero: #352b56;
+  --text-hero: #c3b9de;
+  --hero-top: #1f1836;
+  --on-primary: #fff;
 }
 
 .band-ink {
@@ -47,16 +54,16 @@
 
 .band-deep {
   --band-bg: var(--tone-deep);
-  --surface-2: #27232f;
-  --surface-hover: #312c3c;
+  --surface-2: var(--surface-2-deep);
+  --surface-hover: var(--surface-hover-deep);
 }
 
 .band-hero {
   --band-bg: var(--tone-hero);
-  background-image: linear-gradient(180deg, #1f1836 0%, var(--tone-hero) 100%);
-  --surface-2: #2a2245;
-  --surface-hover: #352b56;
-  --text-color: #c3b9de;
+  background-image: linear-gradient(180deg, var(--hero-top) 0%, var(--tone-hero) 100%);
+  --surface-2: var(--surface-2-hero);
+  --surface-hover: var(--surface-hover-hero);
+  --text-color: var(--text-hero);
 }
 
 *, *::before, *::after {
@@ -114,7 +121,7 @@ a:hover {
 
 ::selection {
   background-color: var(--primary);
-  color: #fff;
+  color: var(--on-primary);
 }
 
 .icon {
@@ -137,7 +144,8 @@ a:hover {
 
 .btn, .hero-kicker, .flair, .sub-count, .has-video-badge, .tag, .select, .shelf-arrow,
 .packagecard .image, .packagecard .image > a, .image-hover,
-.stat, .stat-tile, .trailer-thumb, .trailer-player, .searchbox, .searchbox input, .game-media, .game-media > * {
+.stat, .stat-tile, .trailer-thumb, .trailer-player, .searchbox, .searchbox input, .game-media, .game-media > *,
+.setting, .swatch, .swatch::after {
   clip-path: polygon(
     var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)),
     calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut)
@@ -210,7 +218,6 @@ a:hover {
   display: flex;
   align-self: stretch;
   gap: 0.25rem;
-  flex-grow: 1;
 }
 
 .nav a {
@@ -243,6 +250,105 @@ a:hover {
 
 .nav a.active .icon {
   color: var(--accent);
+}
+
+/* settings: icons left of the search box that open sideways on hover, pushing their neighbours along */
+
+/* the padding is extra room around the controls that still counts as hovering them, so nothing snaps shut when
+   the pointer drifts a little; the negative margin keeps the layout where it was */
+.settings {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: -0.6rem -0.6rem -0.6rem auto;
+  padding: 0.6rem;
+}
+
+.setting {
+  --cut: 0.4375rem;
+  display: flex;
+  align-items: center;
+  height: 2.375rem;
+  background-color: var(--surface);
+  color: var(--text-muted);
+  transition: color 0.15s ease;
+}
+
+.settings:hover .setting, .setting:focus-within {
+  color: var(--text-strong);
+}
+
+.setting-icon {
+  flex: 0 0 auto;
+  width: 2.375rem;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+/* the panel sits left of the icon and grows leftward, so the icon never moves; it opens at once, waits a moment
+   before closing, and both ease gently */
+.setting-body {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-width 0.5s cubic-bezier(0.33, 1, 0.68, 1) 0.3s, opacity 0.35s ease 0.3s, padding 0.5s cubic-bezier(0.33, 1, 0.68, 1) 0.3s;
+}
+
+.settings:hover .setting-body, .setting:focus-within .setting-body {
+  max-width: 16rem;
+  padding-left: 0.6rem;
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+.swatch {
+  --cut: 0.3125rem;
+  position: relative;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  padding: 0;
+  border: 0;
+  background-color: var(--swatch);
+  color: #fff;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s var(--ease-out);
+}
+
+/* the selected ring is an octagon: the swatch turns the ring color and an inset octagon keeps the swatch color */
+.swatch::after {
+  --cut: 0.25rem;
+  content: '';
+  position: absolute;
+  inset: 2px;
+  background-color: var(--swatch);
+}
+
+.swatch > * {
+  position: relative;
+  z-index: 1;
+}
+
+.swatch:hover {
+  transform: scale(1.1);
+}
+
+.swatch.active {
+  background-color: var(--text-strong);
+}
+
+.swatch-custom input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
 }
 
 .searchbox {
@@ -406,7 +512,7 @@ a:hover {
 
 .btn.primary {
   background-color: var(--primary);
-  color: #fff;
+  color: var(--on-primary);
 }
 
 .btn.primary:hover {
@@ -647,6 +753,7 @@ a:hover {
 
 .flair-new {
   background-color: var(--primary);
+  color: var(--on-primary);
 }
 
 .flair-updated {
@@ -709,7 +816,7 @@ a:hover {
 
 .sub-count .icon {
   font-size: 0.75rem;
-  color: #a78bfa;
+  color: var(--accent);
 }
 
 .package-card-header {
@@ -843,7 +950,7 @@ a:hover {
 
 .tag.active {
   background-color: var(--primary);
-  color: #fff;
+  color: var(--on-primary);
 }
 
 .grid {
