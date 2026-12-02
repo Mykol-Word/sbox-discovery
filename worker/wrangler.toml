@@ -3,4 +3,4 @@ main = "players.js"
 compatibility_date = "2026-12-01"
 
 # serve on the site's own domain so the browser call is same origin; the domain must be on cloudflare dns (proxied)
-routes = [{ pattern = "sbox.guide/api/players", zone_name = "sbox.guide" }]
+routes = [{ pattern = "sbox.gallery/api/players", zone_name = "sbox.gallery" }]
