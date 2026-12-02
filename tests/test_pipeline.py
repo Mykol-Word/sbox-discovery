@@ -65,6 +65,11 @@ class DbTests(unittest.TestCase):
         self.assertIsNone(steam.package_ident([{'key': 'package', 'value': 'not an ident'}]))
         self.assertIsNone(steam.package_ident([]))
 
+    def test_plain_text_keeps_lines(self):
+        raw = ('A [url=https://x]link[/url]\r\n\r\n[h3]Features[/h3]\r\n[list]\r\n[*]one [b]bold[/b]\r\n'
+               '[*]two\r\n[/list]\r\n[img]http://a.png[/img]\r\n[hr][/hr]\r\nTags [EN]')
+        self.assertEqual(steam.plain_text(raw), 'A link\n\nFeatures\n• one bold\n• two\n\nTags [EN]')
+
 
 class ShelfTests(unittest.TestCase):
     def test_seeded_build(self):

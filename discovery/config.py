@@ -28,7 +28,7 @@ PAGE_SIZE = 100
 PAGE_DELAY = 0.25
 PLAYTIME_DAYS = 7
 HOURLY_DAYS = 14
-DESCRIPTION_CHARS = 1200
+DESCRIPTION_CHARS = 8000  # steam's own limit, so descriptions export in full
 
 SHELF_LIMIT = 20
 SHELF_MIN = 4

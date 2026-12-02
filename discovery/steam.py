@@ -12,6 +12,10 @@ QUERY_BY_PUBLICATION_DATE = 1
 PREVIEW_YOUTUBE = 1
 YOUTUBE_ID = re.compile(r'^[A-Za-z0-9_-]{11}$')
 PACKAGE_IDENT = re.compile(r'^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$')
+BBCODE_TAG = re.compile(
+    r'\[/?(?:b|i|u|strike|spoiler|noparse|h1|h2|h3|url|list|olist|quote|code|hr|table|tr|th|td)(?:=[^\]]*)?\]', re.I)
+BBCODE_DROPPED = re.compile(r'\[(img|previewyoutube)(?:=[^\]]*)?\].*?\[/\1\]', re.I | re.S)
+BBCODE_ITEM = re.compile(r'\[\*\][ \t]*')
 
 
 # calls a steam web api endpoint with retries and backoff
@@ -43,7 +47,6 @@ def query_items(key, tags=()):
         'return_previews': 1,
         'return_kv_tags': 1,
         'return_playtime_stats': config.PLAYTIME_DAYS,
-        'strip_description_bbcode': 1,
         'cursor': '*',
     }
     for i, tag in enumerate(tags):
@@ -75,6 +78,20 @@ def youtube_ids(previews):
     return [v for v in ids if YOUTUBE_ID.match(v)]
 
 
+# workshop bbcode as plain text, keeping line breaks and list bullets. steam's own strip_description_bbcode
+# also drops every line break
+def plain_text(bbcode):
+    text = BBCODE_DROPPED.sub('', bbcode.replace('\r\n', '\n').replace('\r', '\n'))
+    text = BBCODE_ITEM.sub('• ', text)
+    lines = []
+    for line in text.split('\n'):
+        plain = BBCODE_TAG.sub('', line).strip()
+        # a line that only held tags, like [list] or [hr][/hr], goes away instead of leaving a gap
+        if plain or not BBCODE_TAG.search(line):
+            lines.append(plain)
+    return re.sub(r'\n{3,}', '\n\n', '\n'.join(lines)).strip()
+
+
 # the s&box package ident (org.name) from an item's kv tags, or None
 def package_ident(kvtags):
     for kv in kvtags:
@@ -93,7 +110,7 @@ def parse_item(item):
         'id': str(item['publishedfileid']),
         'creator': str(item.get('creator', '')),
         'title': item['title'].strip(),
-        'description': (item.get('file_description') or item.get('short_description') or '').strip(),
+        'description': plain_text(item.get('file_description') or item.get('short_description') or ''),
         'preview_url': item.get('preview_url') or None,
         'tags': [t['tag'] for t in item.get('tags', []) if t.get('tag')],
         'videos': youtube_ids(item.get('previews', [])),
