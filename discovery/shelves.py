@@ -74,6 +74,7 @@ def features(conn, now):
             'description': clip(g['description'], config.DESCRIPTION_CHARS),
             'tags': [t for t in json.loads(g['tags']) if t not in config.REQUIRED_TAGS],
             'videos': json.loads(g['videos']),
+            'ident': g['ident'],
             'created': g['time_created'],
             'updated': g['time_updated'],
             'subs': s['subscriptions'],

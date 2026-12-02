@@ -11,6 +11,7 @@ API = 'https://api.steampowered.com'
 QUERY_BY_PUBLICATION_DATE = 1
 PREVIEW_YOUTUBE = 1
 YOUTUBE_ID = re.compile(r'^[A-Za-z0-9_-]{11}$')
+PACKAGE_IDENT = re.compile(r'^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$')
 
 
 # calls a steam web api endpoint with retries and backoff
@@ -40,6 +41,7 @@ def query_items(key, tags=()):
         'return_vote_data': 1,
         'return_tags': 1,
         'return_previews': 1,
+        'return_kv_tags': 1,
         'return_playtime_stats': config.PLAYTIME_DAYS,
         'strip_description_bbcode': 1,
         'cursor': '*',
@@ -73,6 +75,14 @@ def youtube_ids(previews):
     return [v for v in ids if YOUTUBE_ID.match(v)]
 
 
+# the s&box package ident (org.name) from an item's kv tags, or None
+def package_ident(kvtags):
+    for kv in kvtags:
+        if kv.get('key') == 'package' and PACKAGE_IDENT.match(kv.get('value', '')):
+            return kv['value']
+    return None
+
+
 # splits a raw workshop item into game metadata and stats, or None if unusable
 def parse_item(item):
     if int(item.get('result', 1)) != 1 or item.get('banned') or not item.get('title'):
@@ -87,6 +97,7 @@ def parse_item(item):
         'preview_url': item.get('preview_url') or None,
         'tags': [t['tag'] for t in item.get('tags', []) if t.get('tag')],
         'videos': youtube_ids(item.get('previews', [])),
+        'ident': package_ident(item.get('kvtags', [])),
         'file_size': int(item.get('file_size') or 0),
         'time_created': int(item.get('time_created') or 0),
         'time_updated': int(item.get('time_updated') or item.get('time_created') or 0),

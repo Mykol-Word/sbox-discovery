@@ -5,7 +5,7 @@ import unittest
 from collections import Counter
 from pathlib import Path
 
-from discovery import config, db, scores, seed, shelves
+from discovery import config, db, scores, seed, shelves, steam
 
 STATS = {f: 0 for f in db.STAT_FIELDS}
 
@@ -58,6 +58,12 @@ class DbTests(unittest.TestCase):
         db.prune(self.conn, 10 ** 9)
         rows = [r[0] for r in self.conn.execute('select views from snapshots order by ts')]
         self.assertEqual(rows, [23, 47])
+
+    def test_package_ident_from_kv_tags(self):
+        kv = [{'key': 'minPlayers', 'value': '1'}, {'key': 'package', 'value': 'shadb.horde_breaker'}]
+        self.assertEqual(steam.package_ident(kv), 'shadb.horde_breaker')
+        self.assertIsNone(steam.package_ident([{'key': 'package', 'value': 'not an ident'}]))
+        self.assertIsNone(steam.package_ident([]))
 
 
 class ShelfTests(unittest.TestCase):

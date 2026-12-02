@@ -7,6 +7,7 @@ create table if not exists games (
   preview_url text,
   tags text not null default '[]',     -- json array of tag strings
   videos text not null default '[]',   -- json array of youtube video ids, in workshop order
+  ident text,                          -- s&box package ident (org.name) from the workshop kv tags
   file_size integer,
   time_created integer not null,
   time_updated integer not null,

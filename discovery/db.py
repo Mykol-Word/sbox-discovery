@@ -5,6 +5,7 @@ from pathlib import Path
 SCHEMA = Path(__file__).with_name('schema.sql')
 ADDED_COLUMNS = (
     ('games', 'videos', "text not null default '[]'"),
+    ('games', 'ident', 'text'),
 )
 STAT_FIELDS = (
     'subscriptions', 'lifetime_subscriptions', 'favorited', 'lifetime_favorited',
@@ -29,16 +30,16 @@ def connect(path):
 # inserts or refreshes a game's metadata
 def upsert_game(conn, game, now):
     conn.execute(
-        '''insert into games (id, creator, title, description, preview_url, tags, videos, file_size,
+        '''insert into games (id, creator, title, description, preview_url, tags, videos, ident, file_size,
              time_created, time_updated, first_seen, last_seen, removed)
-           values (:id, :creator, :title, :description, :preview_url, :tags, :videos, :file_size,
+           values (:id, :creator, :title, :description, :preview_url, :tags, :videos, :ident, :file_size,
              :time_created, :time_updated, :now, :now, 0)
            on conflict(id) do update set creator = excluded.creator, title = excluded.title,
              description = excluded.description, preview_url = excluded.preview_url,
-             tags = excluded.tags, videos = excluded.videos, file_size = excluded.file_size,
+             tags = excluded.tags, videos = excluded.videos, ident = excluded.ident, file_size = excluded.file_size,
              time_created = excluded.time_created, time_updated = excluded.time_updated,
              last_seen = excluded.last_seen, removed = 0''',
-        {**game, 'tags': json.dumps(game['tags']), 'videos': json.dumps(game.get('videos', [])), 'now': now},
+        {**game, 'tags': json.dumps(game['tags']), 'videos': json.dumps(game.get('videos', [])), 'ident': game.get('ident'), 'now': now},
     )
 
 
