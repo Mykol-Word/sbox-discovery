@@ -41,7 +41,7 @@ function renderTrailer(videos) {
 
 // renders the detail page for one game
 function renderGame(game, data) {
-  document.title = `${game.title} - s&box discovery`;
+  document.title = `${game.title} - s&box gallery`;
   const now = nowSeconds();
   const votes = game.votesUp + game.votesDown;
 

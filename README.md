@@ -1,4 +1,4 @@
-# s&box discovery
+# s&box gallery
 
 A discovery page for [s&box](https://sbox.game) games, live at **[sbox.gallery](https://sbox.gallery)**.
 
