@@ -1,7 +1,6 @@
-import { flairsFor, formatCount, gameUrl, youtubeEmbed } from './data.js';
+import { flairsFor, formatCount, gameUrl, previewEmbed } from './data.js';
 import { enableDragScroll } from './drag-scroll.js';
 
-const HOVER_DELAY = 350;
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const REVEAL_DELAY = 700;
 const CAN_HOVER = window.matchMedia('(hover: hover)').matches;
@@ -58,16 +57,14 @@ function attachHoverVideo(image, videoId) {
   let timer = null;
 
   image.addEventListener('mouseenter', () => {
-    timer = setTimeout(() => {
-      const frame = el('iframe');
-      frame.src = youtubeEmbed(videoId, true);
-      frame.allow = 'autoplay; encrypted-media';
-      frame.tabIndex = -1;
-      frame.addEventListener('load', () => {
-        timer = setTimeout(() => layer.classList.add('playing'), REVEAL_DELAY);
-      }, { once: true });
-      layer.replaceChildren(frame);
-    }, HOVER_DELAY);
+    const frame = el('iframe');
+    frame.src = previewEmbed(videoId);
+    frame.allow = 'autoplay; encrypted-media';
+    frame.tabIndex = -1;
+    frame.addEventListener('load', () => {
+      timer = setTimeout(() => layer.classList.add('playing'), REVEAL_DELAY);
+    }, { once: true });
+    layer.replaceChildren(frame);
   });
 
   image.addEventListener('mouseleave', () => {

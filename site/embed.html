@@ -18,6 +18,15 @@
       height: 100%;
       border: 0;
     }
+
+    /* previews: a large player scaled down to cover the page, sized and scaled by js/embed.js */
+    body.preview iframe {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform-origin: center;
+      pointer-events: none;
+    }
   </style>
   <script type="module" src="js/embed.js"></script>
 </head>

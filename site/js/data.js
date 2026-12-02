@@ -91,7 +91,8 @@ export function gameUrl(id) {
   return `game.html?id=${encodeURIComponent(id)}`;
 }
 
-// youtube embed url; muted, chromeless and looping when used as a hover preview
+// youtube embed url; muted and chromeless when used as a hover preview. no loop: it needs a playlist, which adds
+// previous and next buttons around youtube's pause button
 export function youtubeEmbed(id, preview = false) {
   const params = new URLSearchParams({ rel: '0', playsinline: '1', modestbranding: '1', iv_load_policy: '3' });
   if (preview) {
@@ -99,10 +100,13 @@ export function youtubeEmbed(id, preview = false) {
     params.set('mute', '1');
     params.set('controls', '0');
     params.set('disablekb', '1');
-    params.set('loop', '1');
-    params.set('playlist', id);
   }
   return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?${params}`;
+}
+
+// muted hover preview of a youtube trailer; embed.html crops youtube's title bar and icons out of view
+export function previewEmbed(id) {
+  return `embed.html?v=${encodeURIComponent(id)}&preview`;
 }
 
 // youtube thumbnail image url
