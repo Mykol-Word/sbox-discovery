@@ -43,7 +43,7 @@ function renderHero(game) {
   buttons.append(more, workshop);
   body.append(kicker, el('h1', '', game.title));
   if (game.description) {
-    body.append(el('p', 'hero-blurb', truncate(game.description, 160)));
+    body.append(el('p', 'hero-blurb', truncate(game.description.replace(/\s*\n\s*/g, '\n'), 160)));
   }
   body.append(stats, buttons);
   hero.replaceChildren(body);
@@ -113,7 +113,6 @@ function renderBrowse(data) {
   const query = q.trim().toLowerCase();
   document.getElementById('sort').value = sort;
   document.querySelector('.searchbox input').value = q;
-  document.getElementById('browse-title').textContent = query ? `Results for "${q}"` : tag ? `Tagged ${tag}` : 'All games';
 
   const counts = new Map();
   data.games.forEach((g) => g.tags.forEach((t) => counts.set(t, (counts.get(t) || 0) + 1)));

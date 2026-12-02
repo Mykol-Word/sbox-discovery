@@ -1,7 +1,7 @@
 import { flairsFor, formatCount, gameUrl, previewEmbed } from './data.js';
 import { enableDragScroll } from './drag-scroll.js';
 
-const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const REVEAL_DELAY = 700;
 const CAN_HOVER = window.matchMedia('(hover: hover)').matches;
 

@@ -2,7 +2,41 @@ import {
   formatCount, formatHours, liveUpdated, loadData, nowSeconds, percent, similarGames, timeAgo, workshopUrl,
   youtubeEmbed, youtubeThumb,
 } from './data.js';
-import { animateOnRestore, collapsible, el, icon, preview, renderShelf, sectionHead } from './cards.js';
+import {
+  REDUCED_MOTION, animateOnRestore, collapsible, el, icon, preview, renderShelf, sectionHead,
+} from './cards.js';
+
+// clamps a long description to a few lines, with a toggle that animates it open and shut. runs once the
+// description is on the page, since it measures whether the text overflows
+function clampDescription(wrap) {
+  const body = wrap.querySelector('.description-body');
+  body.classList.add('clamped');
+  if (body.scrollHeight <= body.clientHeight + 2) {
+    body.classList.remove('clamped');
+    return;
+  }
+  const label = el('span', '', 'Show more');
+  const chevron = icon('expand_more');
+  chevron.classList.add('chevron');
+  const toggle = el('button', 'description-toggle');
+  toggle.type = 'button';
+  toggle.append(label, chevron);
+  let animation = null;
+  toggle.addEventListener('click', () => {
+    const opening = body.classList.contains('clamped');
+    const from = body.getBoundingClientRect().height;
+    animation?.cancel();
+    body.classList.toggle('clamped', !opening);
+    wrap.classList.toggle('is-open', opening);
+    label.textContent = opening ? 'Show less' : 'Show more';
+    const to = body.getBoundingClientRect().height;
+    animation = body.animate(
+      [{ maxHeight: `${from}px` }, { maxHeight: `${to}px` }],
+      { duration: REDUCED_MOTION ? 0 : 320, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+    );
+  });
+  wrap.append(toggle);
+}
 
 // labelled stat box
 function tile(label, value) {
@@ -88,8 +122,10 @@ function renderGame(game, data) {
   }
   side.append(stats, more.details, buttons, tags);
 
-  const description = el('p', 'game-description', game.description || 'No description.');
+  const description = el('div', 'game-description');
+  description.append(el('p', 'description-body', game.description || 'No description.'));
   document.getElementById('game').replaceChildren(media, side, description);
+  clampDescription(description);
   if (game.videos.length) {
     document.getElementById('trailer').replaceChildren(renderTrailer(game.videos));
     document.getElementById('trailer-band').hidden = false;

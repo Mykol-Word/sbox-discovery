@@ -412,7 +412,7 @@ a:hover {
 .hero {
   display: flex;
   align-items: center;
-  min-height: 15rem;
+  min-height: 18.5rem;
   padding-top: 1.25rem;
   padding-bottom: 1.5rem;
   animation: rise-in 0.5s var(--ease-out) both;
@@ -424,6 +424,8 @@ a:hover {
   align-items: flex-start;
   gap: 0.6rem;
   min-width: 0;
+  /* centers the 30rem text block a quarter of the way across, or sits at the gutter when there is no room */
+  margin-left: max(0rem, 25vw - var(--gutter) - 15rem);
 }
 
 .hero-kicker {
@@ -457,6 +459,7 @@ a:hover {
 .hero-blurb {
   margin: 0;
   max-width: 30rem;
+  white-space: pre-line;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -879,26 +882,12 @@ a:hover {
 
 /* browse */
 
-.browse-bar {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-  padding-top: 2rem;
-  padding-bottom: 1rem;
-}
-
-.browse-bar h1 {
-  font-size: 2.2rem;
-  font-weight: 700;
-  flex-grow: 1;
-}
-
-/* tags and sort as labelled rows under the title, aligned with each other */
+/* tags and sort as labelled rows, aligned with each other */
 
 .browse-filters {
   display: grid;
   gap: 1.1rem;
+  padding-top: 1.75rem;
   padding-bottom: 1.75rem;
 }
 
@@ -959,7 +948,7 @@ a:hover {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(8.75rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
   gap: 1.1rem 0.75rem;
   padding-top: 1.25rem;
   padding-bottom: 4rem;
@@ -1304,7 +1293,46 @@ a:hover {
 .game-description {
   grid-column: 1 / -1;
   max-width: 51.25rem;
+}
+
+.description-body {
+  margin: 0;
   white-space: pre-line;
+  overflow: hidden;
+}
+
+.description-body.clamped {
+  max-height: 10rem;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+
+.description-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.6rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: 700 0.8rem var(--font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.description-toggle:hover {
+  color: var(--text-strong);
+}
+
+.description-toggle .chevron {
+  transition: transform 0.2s var(--ease-out);
+}
+
+.game-description.is-open .chevron {
+  transform: rotate(180deg);
 }
 
 .trailer {
@@ -1413,10 +1441,6 @@ a:hover {
 
   .spin h1 {
     font-size: 1.9rem;
-  }
-
-  .browse-bar h1 {
-    font-size: 1.7rem;
   }
 
   .site-header .inner {
