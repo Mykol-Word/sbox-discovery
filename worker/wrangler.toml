@@ -1,6 +1,10 @@
 name = "sbox-discovery-players"
 main = "players.js"
-compatibility_date = "2026-12-01"
+compatibility_date = "2026-05-03"
 
 # serve on the site's own domain so the browser call is same origin; the domain must be on cloudflare dns (proxied)
 routes = [{ pattern = "sbox.gallery/api/players", zone_name = "sbox.gallery" }]
+
+# github's scheduler never fires for this repo, so cloudflare starts the hourly update (see dispatchUpdate)
+[triggers]
+crons = ["17 * * * *"]
