@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09080c">
+  <meta name="description" content="Find the best s&box games: trending, rising, hidden gems and fresh updates from the Steam Workshop.">
+  <title>s&amp;box discovery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&family=Plus+Jakarta+Sans:wght@400..700&display=swap">
+  <link rel="preload" href="fonts/material-symbols-rounded.woff2?v=dcf1efad" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/home.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="./"><img class="logo-mark" src="favicon.svg" alt=""><span class="logo-text">s&amp;box <em>discovery</em></span></a>
+      <nav class="nav">
+        <a href="#" data-view="home"><span class="icon">home</span><span class="label">Discover</span></a>
+        <a href="#browse" data-view="browse"><span class="icon">grid_view</span><span class="label">Browse all</span></a>
+        <a href="#spin" data-view="spin"><span class="icon">casino</span><span class="label">Spin</span></a>
+      </nav>
+      <form class="searchbox" role="search">
+        <input type="search" name="q" placeholder="Search games" autocomplete="off" aria-label="Search games">
+      </form>
+    </div>
+  </header>
+
+  <main id="home-view">
+    <section class="band band-hero"><div class="page hero" id="hero" hidden></div></section>
+    <div id="shelves"></div>
+  </main>
+
+  <main id="browse-view" hidden>
+    <section class="band band-hero">
+    <div class="page browse-bar">
+      <h1 id="browse-title">All games</h1>
+      <select class="select" id="sort" aria-label="Sort by">
+        <option value="playersNow">Playing now</option>
+        <option value="trending">Trending</option>
+        <option value="hours7d">Most played this week</option>
+        <option value="hoursTotal">Most played ever</option>
+        <option value="wilson">Highest rated</option>
+        <option value="created">Newest</option>
+        <option value="updated">Recently updated</option>
+        <option value="subs">Most subscribed</option>
+        <option value="retention">Best retention</option>
+      </select>
+    </div>
+    <div class="page tag-list" id="tags"></div>
+    </section>
+    <section class="band band-ink" style="--prev-bg: var(--tone-hero)"><div class="page grid" id="grid"></div></section>
+  </main>
+
+  <main id="spin-view" hidden>
+    <section class="band band-hero">
+      <div class="page spin">
+        <h1>Spin for a game</h1>
+        <div class="spin-window">
+          <div class="spin-strip" id="spin-strip"></div>
+          <div class="spin-marker"></div>
+        </div>
+        <div class="spin-controls">
+          <button class="btn primary spin-button" id="spin-button" type="button"><span class="icon">casino</span>Spin</button>
+          <span class="spin-count" id="spin-count"></span>
+        </div>
+        <details class="spin-options collapsible">
+          <summary><span class="icon">tune</span>Advanced options<span class="icon chevron">expand_more</span></summary>
+          <div class="spin-options-body collapsible-body" id="spin-options-body"></div>
+        </details>
+      </div>
+    </section>
+    <section class="band band-ink" style="--prev-bg: var(--tone-hero)">
+      <div class="page spin-result" id="spin-result"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <span id="updated-at"></span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,73 @@
+name: update
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  actions: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
+      DISCOVERY_TAGS: ${{ vars.DISCOVERY_TAGS }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: download database
+        run: |
+          mkdir -p data
+          gh release view db > /dev/null 2>&1 || gh release create db --title database --notes "rolling sqlite database" --latest=false
+          if gh release view db --json assets -q '.assets[].name' | grep -qx discovery.db.gz; then
+            gh release download db -p discovery.db.gz -D data
+            gunzip -f data/discovery.db.gz
+          else
+            echo "no database yet, starting fresh"
+          fi
+
+      - name: collect, prune, score
+        run: python -m discovery update
+
+      - name: upload database
+        if: ${{ !cancelled() && hashFiles('data/discovery.db') != '' }}
+        run: |
+          gzip -kf data/discovery.db
+          gh release upload db data/discovery.db.gz --clobber
+          if [ "$(date -u +%H)" = "00" ]; then
+            cp data/discovery.db.gz "data/backup-$(date -u +%a | tr A-Z a-z).db.gz"
+            gh release upload db data/backup-*.db.gz --clobber
+          fi
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+      # scheduled workflows are disabled after 60 days without repo activity; re-enabling weekly resets that
+      - name: keep schedule alive
+        if: ${{ !cancelled() && github.event_name == 'schedule' }}
+        run: |
+          if [ "$(date -u +%u%H)" = "100" ]; then
+            gh api -X PUT "repos/${{ github.repository }}/actions/workflows/update.yml/enable"
+          fi

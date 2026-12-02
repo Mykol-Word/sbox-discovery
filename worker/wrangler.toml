@@ -1,0 +1,6 @@
+name = "sbox-discovery-players"
+main = "players.js"
+compatibility_date = "2026-12-01"
+
+# serve on the site's own domain so the browser call is same origin; the domain must be on cloudflare dns (proxied)
+# routes = [{ pattern = "example.com/api/players", zone_name = "example.com" }]
