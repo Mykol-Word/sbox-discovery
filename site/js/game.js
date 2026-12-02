@@ -2,7 +2,7 @@ import {
   formatCount, formatHours, liveUpdated, loadData, nowSeconds, percent, similarGames, timeAgo, workshopUrl,
   youtubeEmbed, youtubeThumb,
 } from './data.js';
-import { collapsible, el, icon, preview, renderShelf, sectionHead } from './cards.js';
+import { animateOnRestore, collapsible, el, icon, preview, renderShelf, sectionHead } from './cards.js';
 
 // labelled stat box
 function tile(label, value) {
@@ -121,10 +121,31 @@ async function init() {
   }
 }
 
+// returns to the page the visitor came from on this site, which keeps its scroll position, or home without one
+function goBack() {
+  const fromHere = document.referrer && new URL(document.referrer).origin === location.origin;
+  if (fromHere && history.length > 1) {
+    history.back();
+  } else {
+    location.href = './';
+  }
+}
+
+document.getElementById('back').addEventListener('click', (e) => {
+  e.preventDefault();
+  goBack();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !e.target.closest('input, select, textarea')) {
+    goBack();
+  }
+});
+
 const search = document.querySelector('.searchbox');
 search.addEventListener('submit', (e) => {
   e.preventDefault();
   location.href = `./#browse?q=${encodeURIComponent(search.q.value)}`;
 });
 
+animateOnRestore(() => document.querySelector('main'));
 init();

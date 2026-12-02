@@ -1,5 +1,5 @@
 import { formatCount, formatHours, gameUrl, liveUpdated, loadData, nowSeconds, percent, workshopUrl } from './data.js';
-import { el, icon, renderCard, renderShelf } from './cards.js';
+import { animateOnRestore, el, icon, renderCard, renderShelf } from './cards.js';
 import { renderSpin } from './spin.js';
 
 const TAG_COUNT = 16;
@@ -205,4 +205,5 @@ async function init() {
   route();
 }
 
+animateOnRestore(() => document.getElementById(`${currentView || 'home'}-view`));
 init();

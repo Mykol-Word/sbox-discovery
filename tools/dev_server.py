@@ -42,6 +42,11 @@ class DualStackServer(ThreadingHTTPServer):
 
 
 class Handler(SimpleHTTPRequestHandler):
+    # tells browsers to fetch every file again, so edited modules are never mixed with stale cached ones
+    def end_headers(self):
+        self.send_header('Cache-Control', 'no-store')
+        super().end_headers()
+
     # serves /api/players from the cache, everything else as static files from site/
     def do_GET(self):
         if self.path.split('?')[0] != '/api/players':

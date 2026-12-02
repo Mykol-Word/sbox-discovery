@@ -164,6 +164,21 @@ export function collapsible(iconName, label) {
   return { details, body };
 }
 
+// plays the view entrance when the browser shows a page from its back/forward cache without a view transition.
+// pages with a trailer iframe are never cached and reload with the usual transition; the rest come back instantly
+export function animateOnRestore(target) {
+  let shown = false;
+  window.addEventListener('pagereveal', (e) => {
+    if (shown && !e.viewTransition && !REDUCED_MOTION) {
+      target().animate(
+        [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 320, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+      );
+    }
+    shown = true;
+  });
+}
+
 // section header: icon and title
 export function sectionHead(iconName, title) {
   const head = el('div', 'shelf-head');
