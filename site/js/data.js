@@ -38,7 +38,7 @@ async function loadLivePlayers() {
     sessionStorage.removeItem(PLAYERS_CACHE_KEY);
   }
   try {
-    const response = await fetch(PLAYERS_URL, { signal: AbortSignal.timeout(PLAYERS_TIMEOUT_MS) });
+    const response = await fetch(PLAYERS_URL, { cache: 'no-store', signal: AbortSignal.timeout(PLAYERS_TIMEOUT_MS) });
     if (!response.ok) {
       return [];
     }
