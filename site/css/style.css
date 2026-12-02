@@ -75,7 +75,7 @@
 }
 
 html {
-  font-size: clamp(14px, 0.3vw + 11.7px, 26px);
+  font-size: clamp(14px, min(0.3vw + 11.7px, 1.7vh), 26px);
 }
 
 * {
@@ -184,7 +184,7 @@ a:hover {
 
 
 .site-header .inner {
-  height: 3.75rem;
+  height: 3.25rem;
   padding: 0 var(--gutter);
   display: flex;
   align-items: center;
@@ -412,9 +412,9 @@ a:hover {
 .hero {
   display: flex;
   align-items: center;
-  min-height: 27.5rem;
-  padding-top: 3rem;
-  padding-bottom: 3.5rem;
+  min-height: 15rem;
+  padding-top: 1.25rem;
+  padding-bottom: 1.5rem;
   animation: rise-in 0.5s var(--ease-out) both;
 }
 
@@ -422,7 +422,7 @@ a:hover {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1rem;
+  gap: 0.6rem;
   min-width: 0;
 }
 
@@ -447,7 +447,7 @@ a:hover {
 
 .hero h1 {
   max-width: 40rem;
-  font-size: 3.4rem;
+  font-size: 2.9rem;
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -457,6 +457,10 @@ a:hover {
 .hero-blurb {
   margin: 0;
   max-width: 30rem;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
   color: var(--text-strong);
   opacity: 0.85;
   text-shadow: 0 1px 0.625rem rgb(0 0 0 / 0.8);
@@ -528,14 +532,14 @@ a:hover {
 /* shelves */
 
 .shelf {
-  padding-bottom: 0.75rem;
+  padding-bottom: 0.25rem;
 }
 
 .shelf-head {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 1.5rem var(--gutter) 0;
+  padding: 0.75rem var(--gutter) 0;
 }
 
 
@@ -543,7 +547,7 @@ a:hover {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 1.4rem;
+  font-size: 1.3rem;
   white-space: nowrap;
 }
 
@@ -600,7 +604,7 @@ a:hover {
 .scroller {
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 1rem 0;
+  padding: 0.5rem 0;
   cursor: grab;
   scrollbar-width: none;
   scroll-behavior: smooth;
@@ -622,7 +626,7 @@ a:hover {
 
 .package-row {
   display: flex;
-  gap: 0.9rem;
+  gap: 0.75rem;
   padding: 0 var(--gutter);
   width: max-content;
   will-change: transform;
@@ -632,18 +636,18 @@ a:hover {
 
 .packagecard {
   flex: 0 0 auto;
-  width: 12.5rem;
+  width: 9.5rem;
   display: flex;
   flex-direction: column;
   animation: rise-in 0.4s var(--ease-out) both;
 }
 
 .packagecard.small {
-  width: 9.375rem;
+  width: 7.25rem;
 }
 
 .packagecard.large {
-  width: 16.875rem;
+  width: 12.5rem;
 }
 
 .packagecard .image {
@@ -728,7 +732,7 @@ a:hover {
 .placeholder {
   display: grid;
   place-items: center;
-  font: 700 2.2rem var(--font-display);
+  font: 700 1.8rem var(--font-display);
   color: rgb(255 255 255 / 0.85);
 }
 
@@ -820,14 +824,14 @@ a:hover {
 }
 
 .package-card-header {
-  padding: 0.5rem 0.15rem 0;
+  padding: 0.3rem 0.15rem 0;
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
 
 .package-card-header .title {
-  font: 500 1rem/1.25 var(--font-display);
+  font: 500 0.92rem/1.25 var(--font-display);
   color: var(--text-strong);
   white-space: nowrap;
   overflow: hidden;
@@ -840,7 +844,7 @@ a:hover {
 }
 
 .package-card-header .creator {
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   color: var(--text-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -848,7 +852,7 @@ a:hover {
 }
 
 .packagecard.small .title {
-  font-size: 0.88rem;
+  font-size: 0.82rem;
 }
 
 .packagecard.small .creator {
@@ -955,9 +959,9 @@ a:hover {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(11.25rem, 1fr));
-  gap: 1.5rem 1rem;
-  padding-top: 1.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(8.75rem, 1fr));
+  gap: 1.1rem 0.75rem;
+  padding-top: 1.25rem;
   padding-bottom: 4rem;
 }
 
@@ -1230,8 +1234,8 @@ a:hover {
 
 .game-page {
   display: grid;
-  grid-template-columns: minmax(0, 23.75rem) minmax(0, 1fr);
-  gap: 2.5rem;
+  grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
+  gap: 2rem;
   padding-top: 1.5rem;
   padding-bottom: 2.5rem;
 }
@@ -1386,16 +1390,16 @@ a:hover {
   }
 
   .packagecard {
-    width: 10rem;
-  }
-
-  .packagecard.small {
     width: 8rem;
   }
 
+  .packagecard.small {
+    width: 6.5rem;
+  }
+
   .grid {
-    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
-    gap: 1.25rem 0.75rem;
+    grid-template-columns: repeat(auto-fill, minmax(6.75rem, 1fr));
+    gap: 1rem 0.6rem;
   }
 
   .game-media {
@@ -1436,18 +1440,12 @@ a:hover {
     width: 100%;
   }
 
-  .hero {
-    min-height: 22.5rem;
-    padding-top: 2rem;
-    padding-bottom: 2.5rem;
-  }
-
   .hero-media {
     width: 100%;
   }
 
   .hero h1 {
-    font-size: 2.2rem;
+    font-size: 2rem;
   }
 
   .shelf-arrow {
@@ -1455,7 +1453,7 @@ a:hover {
   }
 
   .packagecard.large {
-    width: 13.75rem;
+    width: 10.5rem;
   }
 
   .game-page {
