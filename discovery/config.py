@@ -35,6 +35,9 @@ SHELF_MIN = 4
 PER_CREATOR = 2
 MAX_SHELF_USES = 2
 EXPLORE_QUALITY = 0.6
+# votes a hidden gem needs. few games are both little known and much voted on, so this stays low; the smoothed
+# rating and the wilson ranking already discount thin votes
+GEM_MIN_VOTES = 3
 RISING_SKIP_BIGGEST = 10
 RISING_MAX_AGE_DAYS = 90
 RISING_MIN_HOURS = 2

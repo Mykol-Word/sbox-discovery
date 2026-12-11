@@ -145,7 +145,7 @@ SHELVES = [
      lambda f, now: f['hours7d'] > 0,
      lambda f: f['hours7d'] * (0.5 + f['quality'])),
     ('hidden-gems', 'Hidden Gems', 'diamond', 'small',
-     lambda f, now: f['votesUp'] + f['votesDown'] >= 5 and f['rating'] >= 0.75 and f['popularity'] <= 0.5,
+     lambda f, now: f['votesUp'] + f['votesDown'] >= config.GEM_MIN_VOTES and f['rating'] >= 0.75 and f['popularity'] <= 0.5,
      lambda f: f['wilson'] * (1.5 - f['popularity'])),
     ('fresh-updates', 'Fresh Updates', 'update', 'regular',
      lambda f, now: (f['updated'] > now - 7 * DAY and f['updated'] - f['created'] > DAY
