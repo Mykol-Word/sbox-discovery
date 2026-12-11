@@ -1,7 +1,8 @@
-// theme colors: purple by default, plus s&box blue, dark, red and a custom accent, saved in localStorage. a plain
-// script in the head, so the saved theme is applied before the page first paints. every accent tinted color is
-// derived from the accent: it keeps its lightness and takes the accent's hue and a share of its saturation, so a
-// theme recolors buttons, bands, surfaces and text together. the s&box game derives the same palette (Theme.cs)
+// theme colors: purple by default, plus s&box blue, dark, red and a custom accent, in dark or light mode, saved in
+// localStorage. a plain script in the head, so the saved theme is applied before the page first paints. every accent
+// tinted color is derived from the accent: it keeps its lightness and takes the accent's hue and a share of its
+// saturation, so a theme recolors buttons, bands, surfaces and text together. the s&box game derives the same
+// palette (Theme.cs)
 const THEME_KEY = 'theme';
 const BASE = {
   'primary': '#8b5cf6',
@@ -25,6 +26,45 @@ const BASE = {
   'surface-2-hero': '#2a2245',
   'surface-hover-hero': '#352b56',
 };
+// the same colors for light mode: soft lavender greys rather than white, with dark text
+const LIGHT = {
+  'primary': '#8b5cf6',
+  'primary-hover': '#7a48ec',
+  'accent': '#6b3fd6',
+  'accent-bright': '#4f2bb0',
+  'ink': '#dcd7e6',
+  'tone-hero': '#e4ddf5',
+  'tone-ink': '#efedf4',
+  'tone-deep': '#e6e3ed',
+  'hero-top': '#d8cef2',
+  'text-color': '#4b4659',
+  'text-hero': '#4a3f6b',
+  'text-strong': '#1a1723',
+  'text-muted': '#736d84',
+  'surface': '#f7f6fa',
+  'surface-2': '#e2dfe9',
+  'surface-hover': '#d7d3e0',
+  'surface-2-deep': '#dad6e2',
+  'surface-hover-deep': '#cfcad9',
+  'surface-2-hero': '#d6ccef',
+  'surface-hover-hero': '#cabeea',
+};
+// colors that are not tinted by the accent, dark then light: hairlines and the shadows behind spotlight text
+const NEUTRAL = {
+  'line': ['rgb(255 255 255 / 0.08)', 'rgb(26 20 51 / 0.1)'],
+  'line-strong': ['rgb(255 255 255 / 0.16)', 'rgb(26 20 51 / 0.18)'],
+  'hero-shadow': ['rgb(0 0 0 / 0.6)', 'rgb(255 255 255 / 0.35)'],
+  'hero-shadow-strong': ['rgb(0 0 0 / 0.8)', 'rgb(255 255 255 / 0.4)'],
+};
+// every theme color, with its dark purple value
+const COLORS = {
+  ...BASE,
+  ...Object.fromEntries(Object.entries(NEUTRAL).map(([name, [dark]]) => [name, dark])),
+  'violet-soft': 'rgb(139 92 246 / 0.16)',
+  'on-primary': '#fff',
+};
+// how long switching between dark and light mode fades the colors
+const MODE_FADE_MS = 400;
 const THEMES = [
   { key: 'purple', label: 'Purple', color: '#8b5cf6' },
   { key: 'blue', label: 's&box blue', color: '#3d8bff' },
@@ -68,13 +108,17 @@ function luminance(hex) {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
-// every themed css variable for an accent color
-function palette(accent) {
+// every themed css variable for an accent color, in light or dark mode
+function palette(accent, light) {
+  const base = light ? LIGHT : BASE;
   const [ha, sa, la] = toHsl(accent);
-  const [, sb, lb] = toHsl(BASE.primary);
+  const [, sb, lb] = toHsl(base.primary);
   const tint = sa / sb;
   const colors = {};
-  for (const [name, hex] of Object.entries(BASE)) {
+  for (const [name, [dark, bright]] of Object.entries(NEUTRAL)) {
+    colors[name] = light ? bright : dark;
+  }
+  for (const [name, hex] of Object.entries(base)) {
     const [, s, l] = toHsl(hex);
     colors[name] = toHex(ha, s * tint, name === 'primary-hover' ? la + (l - lb) : l);
   }
@@ -85,12 +129,12 @@ function palette(accent) {
   return colors;
 }
 
-// the saved theme: { key, custom }
+// the saved theme: { key, custom, light }
 function savedTheme() {
   try {
-    return { key: 'purple', custom: CUSTOM_DEFAULT, ...JSON.parse(localStorage.getItem(THEME_KEY) || '{}') };
+    return { key: 'purple', custom: CUSTOM_DEFAULT, light: false, ...JSON.parse(localStorage.getItem(THEME_KEY) || '{}') };
   } catch {
-    return { key: 'purple', custom: CUSTOM_DEFAULT };
+    return { key: 'purple', custom: CUSTOM_DEFAULT, light: false };
   }
 }
 
@@ -99,24 +143,38 @@ function themeColor(theme) {
   return theme.key === 'custom' ? theme.custom : (THEMES.find((t) => t.key === theme.key) || THEMES[0]).color;
 }
 
-// sets the theme's colors on the page; purple clears them back to the stylesheet's own
+// sets the theme's colors on the page; dark purple clears them back to the stylesheet's own
 function applyTheme(theme) {
   const root = document.documentElement.style;
-  const colors = theme.key === 'purple' ? {} : palette(themeColor(theme));
-  for (const name of [...Object.keys(BASE), 'violet-soft', 'on-primary']) {
+  const colors = theme.key === 'purple' && !theme.light ? {} : palette(themeColor(theme), theme.light);
+  for (const name of Object.keys(COLORS)) {
     if (colors[name]) {
       root.setProperty(`--${name}`, colors[name]);
     } else {
       root.removeProperty(`--${name}`);
     }
   }
+  root.setProperty('color-scheme', theme.light ? 'light' : 'dark');
 }
 
-// saves and applies a theme, and marks its swatch
+// saves and applies a theme, and marks its swatch and the dark mode switch
 function chooseTheme(theme) {
   localStorage.setItem(THEME_KEY, JSON.stringify(theme));
   applyTheme(theme);
   document.querySelectorAll('.swatch').forEach((s) => s.classList.toggle('active', s.dataset.key === theme.key));
+  document.querySelector('.mode-toggle')?.classList.toggle('on', !theme.light);
+}
+
+let modeFade;
+
+// switches between dark and light mode. the colors are registered as animatable, so a short transition on them
+// fades the whole page over, gradients and seams included (reduced motion turns transitions off)
+function chooseMode(light) {
+  const root = document.documentElement.style;
+  root.setProperty('transition', Object.keys(COLORS).map((name) => `--${name} ${MODE_FADE_MS}ms ease`).join(', '));
+  chooseTheme({ ...savedTheme(), light });
+  clearTimeout(modeFade);
+  modeFade = setTimeout(() => root.removeProperty('transition'), MODE_FADE_MS + 50);
 }
 
 // the theme control in the header: a palette icon that opens into the theme swatches on hover
@@ -149,6 +207,13 @@ function renderThemeSetting() {
     chooseTheme({ key: 'custom', custom: input.value });
   });
   body.append(custom);
+  const mode = document.createElement('button');
+  mode.type = 'button';
+  mode.className = 'mode-toggle';
+  mode.title = 'Dark mode';
+  mode.innerHTML = '<span class="icon">dark_mode</span><span class="switch"><span class="switch-knob"></span></span>';
+  mode.addEventListener('click', () => chooseMode(!savedTheme().light));
+  body.append(mode);
   const settings = document.createElement('div');
   settings.className = 'settings';
   settings.append(setting);
@@ -156,5 +221,8 @@ function renderThemeSetting() {
   chooseTheme(theme);
 }
 
+for (const [name, value] of Object.entries(COLORS)) {
+  CSS.registerProperty({ name: `--${name}`, syntax: '<color>', inherits: true, initialValue: value });
+}
 applyTheme(savedTheme());
 document.addEventListener('DOMContentLoaded', renderThemeSetting);

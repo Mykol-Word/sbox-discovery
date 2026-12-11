@@ -3,7 +3,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: block;
-  src: url('../fonts/material-symbols-rounded.woff2?v=ecae4da5') format('woff2');
+  src: url('../fonts/material-symbols-rounded.woff2?v=d67b8433') format('woff2');
 }
 
 :root {
@@ -36,6 +36,8 @@
   --text-muted: #8a849c;
   --line: rgb(255 255 255 / 0.08);
   --line-strong: rgb(255 255 255 / 0.16);
+  --hero-shadow: rgb(0 0 0 / 0.6);
+  --hero-shadow-strong: rgb(0 0 0 / 0.8);
   --surface: #17151d;
   --surface-2: #221f2b;
   --surface-hover: #2d2939;
@@ -351,6 +353,57 @@ a:hover {
   cursor: pointer;
 }
 
+/* dark mode: a moon and a little switch, on while dark */
+.mode-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-left: 0.2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.mode-toggle .icon {
+  font-size: 1rem;
+}
+
+.mode-toggle.on, .mode-toggle:hover {
+  color: var(--text-strong);
+}
+
+.switch {
+  position: relative;
+  width: 1.75rem;
+  height: 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--surface-hover);
+  transition: background-color 0.2s ease;
+}
+
+.switch-knob {
+  position: absolute;
+  top: 0.15rem;
+  left: 0.15rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background-color: var(--text-muted);
+  transition: transform 0.25s var(--ease-out), background-color 0.2s ease;
+}
+
+.mode-toggle.on .switch {
+  background-color: var(--primary);
+}
+
+.mode-toggle.on .switch-knob {
+  background-color: var(--on-primary);
+  transform: translateX(0.75rem);
+}
+
 .searchbox {
   --cut: 0.4375rem;
   padding: 1px;
@@ -453,7 +506,7 @@ a:hover {
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.02em;
-  text-shadow: 0 2px 1.125rem rgb(0 0 0 / 0.6);
+  text-shadow: 0 2px 1.125rem var(--hero-shadow);
 }
 
 .hero-blurb {
@@ -466,7 +519,7 @@ a:hover {
   overflow: hidden;
   color: var(--text-strong);
   opacity: 0.85;
-  text-shadow: 0 1px 0.625rem rgb(0 0 0 / 0.8);
+  text-shadow: 0 1px 0.625rem var(--hero-shadow-strong);
 }
 
 .hero-stats {
@@ -575,7 +628,7 @@ a:hover {
   display: grid;
   place-items: center;
   border: 0;
-  background-color: rgb(15 13 21 / 0.88);
+  background-color: color-mix(in srgb, var(--tone-ink) 88%, transparent);
   color: var(--text-strong);
   font-size: 1.625rem;
   cursor: pointer;
@@ -988,7 +1041,7 @@ a:hover {
   max-width: 68.75rem;
   padding: 0.875rem 0;
   overflow: hidden;
-  background-color: rgb(9 8 12 / 0.55);
+  background-color: color-mix(in srgb, var(--ink) 55%, transparent);
   -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
 }
